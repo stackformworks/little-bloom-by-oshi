@@ -4,18 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Little Bloom By Oshi — Custom Tote Bags, T-Shirts & Pouches</title>
-  <meta name="description" content="Design your own Tote Bag, T-Shirt, or Pouch with cute stickers at Little Bloom By Oshi. Order directly via WhatsApp!" />
+  <meta name="description" content="Shop aesthetic Tote Bags, Oversized T-Shirts, Pouches & Custom Printing at Little Bloom By Oshi. Islandwide delivery in Sri Lanka." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    Free Islandwide Delivery Over Rs. 5,000 &nbsp;&bull;&nbsp; Custom Sticker Printing Available &nbsp;&bull;&nbsp; Order Direct on WhatsApp
+  </div>
+
   <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="assets/logo.jpg" alt="Little Bloom By Oshi Logo" class="brand-logo" />
+        <img src="assets/logo.jpg" alt="Little Bloom By Oshi" class="brand-logo" />
         <div class="brand-text">
           <strong>Little Bloom</strong>
           <span>By Oshi</span>
@@ -23,103 +28,161 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#customizer">Sticker Studio</a>
-        <a href="#shop">Shop</a>
-        <a href="#" id="openSizeChartLink">Size Chart</a>
-        <a href="#how-it-works">How to Order</a>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop All</a>
+        <a href="#customizer">Custom Studio</a>
+        <a href="#" id="openSizeChartLink">Size Guide</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="btn cart-btn" id="openCartBtn" type="button">
-          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        <input type="search" id="searchInput" class="nav-search" placeholder="Search products..." />
+        <button class="cart-btn" id="openCartBtn" type="button">
+          Bag <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
   <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-pill">✨ Custom Printing &amp; Aesthetic Essentials</div>
-          <h1>Design Your Own <span>Tote Bag, T-Shirt</span> &amp; Pouch</h1>
-          <p>
-            Pick your favorite sticker or upload your own artwork, place it live on a Tote Bag, T-Shirt, or Pouch, and order directly via WhatsApp in seconds.
-          </p>
-          <div class="hero-cta">
-            <a href="#customizer" class="btn btn-primary">🎨 Try Sticker Studio</a>
-            <a href="#shop" class="btn btn-outline">Browse Shop</a>
+    <!-- EDITORIAL HERO BANNER -->
+    <section class="hero-banner" style="padding: 0;">
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-content">
+            <div class="hero-kicker">New Season &bull; Custom Print Studio</div>
+            <h1>Modern Essentials,<br />Personalized by You.</h1>
+            <p>
+              Discover heavyweight oversized T-shirts, 100% cotton canvas tote bags, and minimalist pouches. Preview your design live in our Custom Studio and order via WhatsApp.
+            </p>
+            <div class="hero-cta">
+              <a href="#shop" class="btn btn-primary">Shop Collection</a>
+              <a href="#customizer" class="btn btn-dark">Custom Studio</a>
+            </div>
           </div>
-        </div>
 
-        <div class="hero-card">
-          <img src="assets/logo.jpg" alt="Little Bloom By Oshi" class="hero-logo-large" />
-          <h3>Little Bloom By Oshi</h3>
-          <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
-            Handmade &amp; custom-printed with love in Sri Lanka
-          </p>
-          <div class="hero-stats">
-            <div>
-              <strong>100%</strong>
-              <span>Cotton Canvas</span>
+          <div class="hero-visual">
+            <div class="hero-visual-main">
+              <img src="assets/mockup-tote.jpg" alt="Canvas Tote Bag" />
+              <span class="hero-tag">Canvas Tote Bags</span>
             </div>
-            <div>
-              <strong>Custom</strong>
-              <span>Sticker Preview</span>
-            </div>
-            <div>
-              <strong>Islandwide</strong>
-              <span>Delivery</span>
+            <div class="hero-visual-side">
+              <div style="position:relative; overflow:hidden;">
+                <img src="assets/mockup-tshirt.jpg" alt="Oversized T-Shirts" />
+                <span class="hero-tag">Oversized Tees</span>
+              </div>
+              <div style="position:relative; overflow:hidden;">
+                <img src="assets/mockup-pouch.jpg" alt="Zipper Pouches" />
+                <span class="hero-tag">Zipper Pouches</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LIVE STICKER CUSTOMIZER STUDIO -->
+    <!-- SHOP BY CATEGORY (NOLIMIT STYLE) -->
+    <section id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Shop by Category</h2>
+            <p>Curated everyday essentials &amp; custom-printed pieces.</p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <div class="category-tile" data-jump-cat="tote-bags">
+            <img src="assets/mockup-tote.jpg" alt="Tote Bags" />
+            <div class="category-tile-label">
+              <span>Everyday Carry</span>
+              <strong>Tote Bags</strong>
+            </div>
+          </div>
+          <div class="category-tile" data-jump-cat="t-shirts">
+            <img src="assets/mockup-tshirt.jpg" alt="T-Shirts" />
+            <div class="category-tile-label">
+              <span>220 GSM Cotton</span>
+              <strong>Oversized T-Shirts</strong>
+            </div>
+          </div>
+          <div class="category-tile" data-jump-cat="pouches">
+            <img src="assets/mockup-pouch.jpg" alt="Pouches" />
+            <div class="category-tile-label">
+              <span>Compact &amp; Minimal</span>
+              <strong>Zipper Pouches</strong>
+            </div>
+          </div>
+          <div class="category-tile" id="jumpToStudioTile">
+            <img src="assets/mockup-tote.jpg" alt="Custom Printing" style="filter: sepia(0.25) brightness(0.75);" />
+            <div class="category-tile-label">
+              <span>Live Preview</span>
+              <strong>Custom Print Studio</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP CATALOG -->
+    <section id="shop" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured Collection</h2>
+            <p>Hover any item to quick-add or open in the Custom Studio.</p>
+          </div>
+          <div class="filter-tabs" id="categoryFilterBar">
+            <button class="pill-tab active" data-cat="all" type="button">All</button>
+            <button class="pill-tab" data-cat="tote-bags" type="button">Tote Bags</button>
+            <button class="pill-tab" data-cat="t-shirts" type="button">T-Shirts</button>
+            <button class="pill-tab" data-cat="pouches" type="button">Pouches</button>
+            <button class="pill-tab" data-cat="custom-printing" type="button">Custom Print</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- LIVE CUSTOMIZER STUDIO -->
     <section id="customizer" class="studio-section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-head">
           <div>
-            <h2>🎨 Live Sticker Preview Studio</h2>
-            <p>Select a Tote Bag, T-Shirt, or Pouch — choose a sticker (or upload yours), drag &amp; resize it live!</p>
+            <h2>Custom Print Studio</h2>
+            <p>Select your item, choose a fabric color, place a minimalist design or upload your own artwork.</p>
           </div>
-          <button class="btn btn-outline" id="openSizeChartBtn" type="button">📏 T-Shirt Size Chart</button>
+          <button class="btn btn-outline" id="openSizeChartBtn" type="button">Size Guide</button>
         </div>
 
         <div class="studio-grid">
-          <!-- LEFT: LIVE PREVIEW STAGE -->
           <div class="preview-stage-card">
             <div class="stage-top-bar">
               <strong id="stageProductTitle">Tote Bag — Cream</strong>
-              <span class="stage-hint">👆 Drag sticker to move</span>
+              <span class="stage-hint">Drag artwork to position</span>
             </div>
 
             <div class="preview-canvas-wrap" id="previewStage">
               <div id="mockupContainer" class="product-mockup-svg"></div>
-
-              <div class="sticker-layer" id="stickerLayer" title="Drag me!">
-                <img id="activeStickerImg" src="" alt="Selected Sticker" />
+              <div class="sticker-layer" id="stickerLayer" title="Drag to move">
+                <img id="activeStickerImg" src="" alt="Selected Design" />
               </div>
-
               <div class="custom-text-overlay" id="customTextOverlay"></div>
             </div>
 
             <div class="stage-actions">
-              <button class="btn btn-outline" id="resetPositionBtn" type="button">↺ Reset Position</button>
-              <button class="btn btn-outline" id="downloadPreviewBtn" type="button">⬇ Save Preview Image</button>
+              <button class="btn btn-outline" id="resetPositionBtn" type="button">Reset Position</button>
+              <button class="btn btn-dark" id="downloadPreviewBtn" type="button">Download Preview</button>
             </div>
           </div>
 
-          <!-- RIGHT: CONTROLS -->
           <div class="controls-card">
             <div class="control-group">
-              <label>1. Choose Item</label>
+              <label>1. Select Garment / Item</label>
               <div class="pill-tabs" id="baseProductTabs">
-                <button class="pill-tab active" data-base="tote" type="button">👜 Tote Bag</button>
-                <button class="pill-tab" data-base="tshirt" type="button">👕 T-Shirt</button>
-                <button class="pill-tab" data-base="pouch" type="button">👝 Pouch</button>
+                <button class="pill-tab active" data-base="tote" type="button">Tote Bag</button>
+                <button class="pill-tab" data-base="tshirt" type="button">T-Shirt</button>
+                <button class="pill-tab" data-base="pouch" type="button">Pouch</button>
               </div>
             </div>
 
@@ -134,23 +197,23 @@
             </div>
 
             <div class="control-group">
-              <label>4. Pick a Sticker</label>
+              <label>4. Select Artwork / Sticker</label>
               <div class="sticker-grid" id="stickerGrid"></div>
             </div>
 
             <div class="control-group">
-              <label>Or Upload Your Own Design (PNG / JPG)</label>
+              <label>Or Upload Custom Artwork (PNG / JPG)</label>
               <div class="upload-box">
-                <span id="uploadFileName">No custom image uploaded</span>
-                <label class="btn btn-outline" style="padding: 6px 14px; font-size: 0.8rem; margin: 0; cursor: pointer;">
-                  Upload Image
+                <span id="uploadFileName">No custom file selected</span>
+                <label class="btn btn-outline" style="padding: 7px 14px; font-size: 0.7rem; margin: 0; cursor: pointer;">
+                  Upload
                   <input type="file" id="customUploadInput" accept="image/*" />
                 </label>
               </div>
             </div>
 
             <div class="control-group">
-              <label>5. Adjust Sticker Size &amp; Rotation</label>
+              <label>5. Scale &amp; Rotation</label>
               <div class="slider-row">
                 <div class="slider-item">
                   <span>Size <strong id="sizeVal">110px</strong></span>
@@ -164,8 +227,8 @@
             </div>
 
             <div class="control-group">
-              <label>6. Optional Custom Name / Text</label>
-              <input type="text" id="customTextInput" class="text-input" maxlength="24" placeholder="e.g., Oshi, Bloom, Your Name..." />
+              <label>6. Custom Monogram / Name (Optional)</label>
+              <input type="text" id="customTextInput" class="text-input" maxlength="24" placeholder="Enter name or short text..." />
             </div>
 
             <div class="studio-summary">
@@ -174,82 +237,67 @@
                 <strong id="studioPriceDisplay">Rs. 2,150</strong>
               </div>
               <button class="btn btn-primary" id="addCustomToCartBtn" type="button">
-                + Add Custom Item to Cart
+                Add to Bag
               </button>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- SHOP CATALOG -->
-    <section id="shop">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>🛍️ Our Collection</h2>
-            <p>Ready-made essentials &amp; custom printing — click "Customize" to preview stickers on any item.</p>
-          </div>
-          <div class="filter-bar" id="categoryFilterBar">
-            <button class="pill-tab active" data-cat="all" type="button">All</button>
-            <button class="pill-tab" data-cat="tote-bags" type="button">Tote Bags</button>
-            <button class="pill-tab" data-cat="t-shirts" type="button">T-Shirts</button>
-            <button class="pill-tab" data-cat="pouches" type="button">Pouches</button>
-            <button class="pill-tab" data-cat="custom-printing" type="button">Custom Printing</button>
-          </div>
-        </div>
-
-        <div class="products-grid" id="productsGrid"></div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section id="how-it-works" style="padding-top: 10px;">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>✨ How to Order</h2>
-            <p>Simple 3-step ordering directly to our WhatsApp.</p>
-          </div>
-        </div>
-        <div class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-          <div class="product-card" style="padding: 20px;">
-            <h3>1. Pick &amp; Preview</h3>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
-              Choose a Tote Bag, T-Shirt, or Pouch and test your favorite sticker in the Live Preview Studio.
-            </p>
-          </div>
-          <div class="product-card" style="padding: 20px;">
-            <h3>2. Add to Cart</h3>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
-              Add as many items as you like. Free islandwide delivery on orders over Rs. 5,000!
-            </p>
-          </div>
-          <div class="product-card" style="padding: 20px;">
-            <h3>3. Order on WhatsApp</h3>
-            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
-              Enter your delivery details and tap "Send Order on WhatsApp" — your full order goes straight to us!
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
+  <!-- RETAIL FOOTER -->
   <footer>
     <div class="container">
-      <p><strong>Little Bloom By Oshi</strong> &bull; Custom Tote Bags, T-Shirts &amp; Pouches</p>
-      <p style="margin-top: 6px;">WhatsApp: <a href="https://wa.me/94769626321" target="_blank" style="color: var(--accent-soft);">076 962 6321</a></p>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom: 14px;">
+            <img src="assets/logo.jpg" alt="Little Bloom By Oshi" class="brand-logo" />
+            <div class="brand-text">
+              <strong>Little Bloom</strong>
+              <span>By Oshi</span>
+            </div>
+          </div>
+          <p>Modern custom-printed tote bags, heavyweight oversized tees, and minimalist pouches crafted in Sri Lanka.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#shop">Tote Bags</a>
+          <a href="#shop">Oversized T-Shirts</a>
+          <a href="#shop">Zipper Pouches</a>
+          <a href="#customizer">Custom Print Studio</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="#" id="footerSizeGuide">T-Shirt Size Guide</a>
+          <a href="https://wa.me/94769626321" target="_blank">Order on WhatsApp</a>
+          <a href="admin.html">Admin Login</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>WhatsApp: 076 962 6321</p>
+          <p>Islandwide Delivery across Sri Lanka</p>
+          <p>Cash on Delivery &amp; Bank Transfer</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Little Bloom By Oshi. All rights reserved.</span>
+        <span>Designed for modern everyday style</span>
+      </div>
     </div>
   </footer>
 
   <!-- OVERLAY -->
   <div class="overlay" id="overlay"></div>
 
-  <!-- CART DRAWER -->
+  <!-- SHOPPING BAG DRAWER -->
   <aside class="cart-drawer" id="cartDrawer">
     <div class="drawer-header">
-      <h3>🛒 Your Cart</h3>
+      <h3 style="font-size:1.1rem; letter-spacing:1px; text-transform:uppercase;">Shopping Bag</h3>
       <button class="icon-btn" id="closeCartBtn" type="button">✕</button>
     </div>
     <div class="cart-items" id="cartItemsContainer"></div>
@@ -266,8 +314,8 @@
         <span>Total</span>
         <span id="cartTotal">Rs. 0</span>
       </div>
-      <button class="btn btn-primary" id="proceedCheckoutBtn" type="button" style="width: 100%; margin-top: 12px;">
-        Proceed to Delivery &amp; WhatsApp →
+      <button class="btn btn-primary" id="proceedCheckoutBtn" type="button" style="width: 100%; margin-top: 14px;">
+        Checkout via WhatsApp
       </button>
     </div>
   </aside>
@@ -275,11 +323,11 @@
   <!-- CHECKOUT MODAL -->
   <div class="modal" id="checkoutModal">
     <div class="drawer-header" style="padding: 0 0 14px 0;">
-      <h3>📦 Delivery Details</h3>
+      <h3 style="font-size:1.15rem; text-transform:uppercase; letter-spacing:1px;">Delivery Details</h3>
       <button class="icon-btn" id="closeCheckoutBtn" type="button">✕</button>
     </div>
-    <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 8px;">
-      Fill in your delivery info. Clicking the button below opens WhatsApp with your complete order ready to send!
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+      Enter your delivery address below. Your complete order will open directly in WhatsApp.
     </p>
     <form class="form-grid" id="checkoutForm">
       <input type="text" id="custName" class="text-input" placeholder="Full Name *" required />
@@ -295,25 +343,25 @@
       <div class="bank-box" id="bankDetailsBox">
         <strong style="color: var(--gold);">Bank Transfer Details:</strong><br />
         <span id="bankDetailsText"></span><br />
-        <em>Please send your payment slip on WhatsApp after placing the order.</em>
+        <em>Please share your payment slip on WhatsApp after sending the order.</em>
       </div>
 
-      <input type="text" id="custNote" class="text-input" placeholder="Extra Note (optional — e.g. gift wrap, custom request)" />
+      <input type="text" id="custNote" class="text-input" placeholder="Order Note (optional)" />
 
       <button type="submit" class="btn btn-whatsapp" style="width: 100%; margin-top: 6px;">
-        💬 Send Order to WhatsApp
+        Send Order on WhatsApp
       </button>
     </form>
   </div>
 
-  <!-- SIZE CHART MODAL -->
+  <!-- SIZE GUIDE MODAL -->
   <div class="modal" id="sizeChartModal">
     <div class="drawer-header" style="padding: 0 0 14px 0;">
-      <h3>📏 T-Shirt Size Chart</h3>
+      <h3 style="font-size:1.15rem; text-transform:uppercase; letter-spacing:1px;">T-Shirt Size Guide</h3>
       <button class="icon-btn" id="closeSizeChartBtn" type="button">✕</button>
     </div>
-    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
-      Measurements in inches (approx. ±0.5" tolerance for cotton fabric).
+    <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 8px;">
+      Measurements in inches (±0.5" cotton tolerance).
     </p>
     <table class="size-table">
       <thead>
@@ -332,10 +380,9 @@
     </table>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast">Added to cart!</div>
+  <div class="toast" id="toast">Added to bag</div>
 
-  <!-- Firebase Compat SDKs (Free Spark Plan) -->
+  <!-- Firebase Compat SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 

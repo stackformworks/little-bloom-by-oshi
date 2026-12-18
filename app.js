@@ -53,6 +53,7 @@ const state = {
   stickerY: 54, // %
   customText: "",
   activeCategory: "all",
+  searchQuery: "",
   cart: JSON.parse(localStorage.getItem("lb_oshi_cart") || "[]")
 };
 
@@ -264,10 +265,21 @@ function downloadPreviewImage() {
 // ---------- PRODUCT CATALOG ----------
 function renderProducts() {
   const grid = document.getElementById("productsGrid");
-  const list =
-    state.activeCategory === "all"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === state.activeCategory);
+  const q = (state.searchQuery || "").toLowerCase();
+  const list = PRODUCTS.filter((p) => {
+    const matchCat = state.activeCategory === "all" || p.category === state.activeCategory;
+    const matchSearch =
+      !q ||
+      (p.name || "").toLowerCase().includes(q) ||
+      (p.category || "").toLowerCase().includes(q) ||
+      (p.description || "").toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+
+  if (list.length === 0) {
+    grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-dim); padding:24px 0;">No products found matching your search.</p>`;
+    return;
+  }
 
   grid.innerHTML = list
     .map(
@@ -280,23 +292,14 @@ function renderProducts() {
               ? `<img src="${p.imageUrl}" alt="${p.name}" class="realistic-mockup-img" />`
               : getProductMockupHTML(p.mockupType || "tote", (p.colors && p.colors[0]) || "Cream")
           }
-        </div>
-        <div class="product-body">
-          <h3>${p.name}</h3>
-          <p>${p.description}</p>
-          <div class="product-meta">
-            <span class="product-price">${formatPrice(p.price)}</span>
-            <span style="font-size:0.76rem; color:var(--text-dim);">${p.colors.length} colors</span>
-          </div>
-          <div class="product-actions">
-            <button class="btn btn-outline customize-product-btn" data-type="${p.mockupType}" type="button">
-              🎨 Customize
-            </button>
-            <button class="btn btn-primary quick-add-btn" data-id="${p.id}" type="button">
-              + Add Cart
-            </button>
+          <div class="product-hover-bar">
+            <button class="customize-product-btn" data-type="${p.mockupType || "tote"}" type="button">Customize</button>
+            <button class="quick-add-btn" data-id="${p.id}" type="button">+ Quick Add</button>
           </div>
         </div>
+        <span class="product-info-cat">${(p.category || "").replace("-", " ")}</span>
+        <h3 class="product-info-title">${p.name}</h3>
+        <div class="product-info-price">${formatPrice(p.price)}</div>
       </article>
     `
     )
@@ -562,6 +565,42 @@ function init() {
       qty: 1
     });
   });
+
+  // Search bar
+  const searchEl = document.getElementById("searchInput");
+  if (searchEl) {
+    searchEl.addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderProducts();
+    });
+  }
+
+  // Category tiles jump to shop
+  document.querySelectorAll("[data-jump-cat]").forEach((tile) => {
+    tile.addEventListener("click", () => {
+      state.activeCategory = tile.dataset.jumpCat;
+      document.querySelectorAll("#categoryFilterBar .pill-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cat === state.activeCategory);
+      });
+      renderProducts();
+      document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  const jumpStudio = document.getElementById("jumpToStudioTile");
+  if (jumpStudio) {
+    jumpStudio.addEventListener("click", () => {
+      document.getElementById("customizer").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  const footerSize = document.getElementById("footerSizeGuide");
+  if (footerSize) {
+    footerSize.addEventListener("click", (e) => {
+      e.preventDefault();
+      openSizeChart();
+    });
+  }
 
   // Category filter
   document.querySelectorAll("#categoryFilterBar .pill-tab").forEach((btn) => {

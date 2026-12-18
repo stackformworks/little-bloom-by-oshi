@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Bloom By Oshi — Custom Tote Bags, T-Shirts & Pouches</title>
+  <meta name="description" content="Design your own Tote Bag, T-Shirt, or Pouch with cute stickers at Little Bloom By Oshi. Order directly via WhatsApp!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.jpg" alt="Little Bloom By Oshi Logo" class="brand-logo" />
+        <div class="brand-text">
+          <strong>Little Bloom</strong>
+          <span>By Oshi</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#customizer">Sticker Studio</a>
+        <a href="#shop">Shop</a>
+        <a href="#" id="openSizeChartLink">Size Chart</a>
+        <a href="#how-it-works">How to Order</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn cart-btn" id="openCartBtn" type="button">
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">✨ Custom Printing &amp; Aesthetic Essentials</div>
+          <h1>Design Your Own <span>Tote Bag, T-Shirt</span> &amp; Pouch</h1>
+          <p>
+            Pick your favorite sticker or upload your own artwork, place it live on a Tote Bag, T-Shirt, or Pouch, and order directly via WhatsApp in seconds.
+          </p>
+          <div class="hero-cta">
+            <a href="#customizer" class="btn btn-primary">🎨 Try Sticker Studio</a>
+            <a href="#shop" class="btn btn-outline">Browse Shop</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="assets/logo.jpg" alt="Little Bloom By Oshi" class="hero-logo-large" />
+          <h3>Little Bloom By Oshi</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 4px;">
+            Handmade &amp; custom-printed with love in Sri Lanka
+          </p>
+          <div class="hero-stats">
+            <div>
+              <strong>100%</strong>
+              <span>Cotton Canvas</span>
+            </div>
+            <div>
+              <strong>Custom</strong>
+              <span>Sticker Preview</span>
+            </div>
+            <div>
+              <strong>Islandwide</strong>
+              <span>Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE STICKER CUSTOMIZER STUDIO -->
+    <section id="customizer" class="studio-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>🎨 Live Sticker Preview Studio</h2>
+            <p>Select a Tote Bag, T-Shirt, or Pouch — choose a sticker (or upload yours), drag &amp; resize it live!</p>
+          </div>
+          <button class="btn btn-outline" id="openSizeChartBtn" type="button">📏 T-Shirt Size Chart</button>
+        </div>
+
+        <div class="studio-grid">
+          <!-- LEFT: LIVE PREVIEW STAGE -->
+          <div class="preview-stage-card">
+            <div class="stage-top-bar">
+              <strong id="stageProductTitle">Tote Bag — Cream</strong>
+              <span class="stage-hint">👆 Drag sticker to move</span>
+            </div>
+
+            <div class="preview-canvas-wrap" id="previewStage">
+              <div id="mockupContainer" class="product-mockup-svg"></div>
+
+              <div class="sticker-layer" id="stickerLayer" title="Drag me!">
+                <img id="activeStickerImg" src="" alt="Selected Sticker" />
+              </div>
+
+              <div class="custom-text-overlay" id="customTextOverlay"></div>
+            </div>
+
+            <div class="stage-actions">
+              <button class="btn btn-outline" id="resetPositionBtn" type="button">↺ Reset Position</button>
+              <button class="btn btn-outline" id="downloadPreviewBtn" type="button">⬇ Save Preview Image</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: CONTROLS -->
+          <div class="controls-card">
+            <div class="control-group">
+              <label>1. Choose Item</label>
+              <div class="pill-tabs" id="baseProductTabs">
+                <button class="pill-tab active" data-base="tote" type="button">👜 Tote Bag</button>
+                <button class="pill-tab" data-base="tshirt" type="button">👕 T-Shirt</button>
+                <button class="pill-tab" data-base="pouch" type="button">👝 Pouch</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>2. Fabric Color — <span id="selectedColorLabel" style="color: var(--gold);">Cream</span></label>
+              <div class="color-swatches" id="colorSwatches"></div>
+            </div>
+
+            <div class="control-group">
+              <label>3. Size</label>
+              <div class="pill-tabs" id="sizeTabs"></div>
+            </div>
+
+            <div class="control-group">
+              <label>4. Pick a Sticker</label>
+              <div class="sticker-grid" id="stickerGrid"></div>
+            </div>
+
+            <div class="control-group">
+              <label>Or Upload Your Own Design (PNG / JPG)</label>
+              <div class="upload-box">
+                <span id="uploadFileName">No custom image uploaded</span>
+                <label class="btn btn-outline" style="padding: 6px 14px; font-size: 0.8rem; margin: 0; cursor: pointer;">
+                  Upload Image
+                  <input type="file" id="customUploadInput" accept="image/*" />
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>5. Adjust Sticker Size &amp; Rotation</label>
+              <div class="slider-row">
+                <div class="slider-item">
+                  <span>Size <strong id="sizeVal">110px</strong></span>
+                  <input type="range" id="stickerSizeSlider" min="50" max="200" value="110" />
+                </div>
+                <div class="slider-item">
+                  <span>Rotate <strong id="rotateVal">0°</strong></span>
+                  <input type="range" id="stickerRotateSlider" min="-45" max="45" value="0" />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>6. Optional Custom Name / Text</label>
+              <input type="text" id="customTextInput" class="text-input" maxlength="24" placeholder="e.g., Oshi, Bloom, Your Name..." />
+            </div>
+
+            <div class="studio-summary">
+              <div class="studio-price">
+                <span>Custom Print Price</span>
+                <strong id="studioPriceDisplay">Rs. 2,150</strong>
+              </div>
+              <button class="btn btn-primary" id="addCustomToCartBtn" type="button">
+                + Add Custom Item to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP CATALOG -->
+    <section id="shop">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>🛍️ Our Collection</h2>
+            <p>Ready-made essentials &amp; custom printing — click "Customize" to preview stickers on any item.</p>
+          </div>
+          <div class="filter-bar" id="categoryFilterBar">
+            <button class="pill-tab active" data-cat="all" type="button">All</button>
+            <button class="pill-tab" data-cat="tote-bags" type="button">Tote Bags</button>
+            <button class="pill-tab" data-cat="t-shirts" type="button">T-Shirts</button>
+            <button class="pill-tab" data-cat="pouches" type="button">Pouches</button>
+            <button class="pill-tab" data-cat="custom-printing" type="button">Custom Printing</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" style="padding-top: 10px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>✨ How to Order</h2>
+            <p>Simple 3-step ordering directly to our WhatsApp.</p>
+          </div>
+        </div>
+        <div class="products-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <div class="product-card" style="padding: 20px;">
+            <h3>1. Pick &amp; Preview</h3>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
+              Choose a Tote Bag, T-Shirt, or Pouch and test your favorite sticker in the Live Preview Studio.
+            </p>
+          </div>
+          <div class="product-card" style="padding: 20px;">
+            <h3>2. Add to Cart</h3>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
+              Add as many items as you like. Free islandwide delivery on orders over Rs. 5,000!
+            </p>
+          </div>
+          <div class="product-card" style="padding: 20px;">
+            <h3>3. Order on WhatsApp</h3>
+            <p style="margin-top: 8px; color: var(--text-muted); font-size: 0.9rem;">
+              Enter your delivery details and tap "Send Order on WhatsApp" — your full order goes straight to us!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Little Bloom By Oshi</strong> &bull; Custom Tote Bags, T-Shirts &amp; Pouches</p>
+      <p style="margin-top: 6px;">WhatsApp: <a href="https://wa.me/94769626321" target="_blank" style="color: var(--accent-soft);">076 962 6321</a></p>
+    </div>
+  </footer>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="icon-btn" id="closeCartBtn" type="button">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer"></div>
+    <div class="cart-footer">
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">Rs. 0</span>
+      </div>
+      <div class="summary-line">
+        <span>Delivery</span>
+        <span id="cartDelivery">Rs. 350</span>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <span id="cartTotal">Rs. 0</span>
+      </div>
+      <button class="btn btn-primary" id="proceedCheckoutBtn" type="button" style="width: 100%; margin-top: 12px;">
+        Proceed to Delivery &amp; WhatsApp →
+      </button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkoutModal">
+    <div class="drawer-header" style="padding: 0 0 14px 0;">
+      <h3>📦 Delivery Details</h3>
+      <button class="icon-btn" id="closeCheckoutBtn" type="button">✕</button>
+    </div>
+    <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 8px;">
+      Fill in your delivery info. Clicking the button below opens WhatsApp with your complete order ready to send!
+    </p>
+    <form class="form-grid" id="checkoutForm">
+      <input type="text" id="custName" class="text-input" placeholder="Full Name *" required />
+      <input type="tel" id="custPhone" class="text-input" placeholder="Phone / WhatsApp Number (e.g. 0771234567) *" required />
+      <textarea id="custAddress" class="text-input" rows="2" placeholder="Full Delivery Address *" required></textarea>
+      <input type="text" id="custCity" class="text-input" placeholder="City / District *" required />
+
+      <select id="paymentMethod" class="text-input">
+        <option value="Cash on Delivery (COD)">Payment: Cash on Delivery (COD)</option>
+        <option value="Bank Transfer">Payment: Bank Transfer</option>
+      </select>
+
+      <div class="bank-box" id="bankDetailsBox">
+        <strong style="color: var(--gold);">Bank Transfer Details:</strong><br />
+        <span id="bankDetailsText"></span><br />
+        <em>Please send your payment slip on WhatsApp after placing the order.</em>
+      </div>
+
+      <input type="text" id="custNote" class="text-input" placeholder="Extra Note (optional — e.g. gift wrap, custom request)" />
+
+      <button type="submit" class="btn btn-whatsapp" style="width: 100%; margin-top: 6px;">
+        💬 Send Order to WhatsApp
+      </button>
+    </form>
+  </div>
+
+  <!-- SIZE CHART MODAL -->
+  <div class="modal" id="sizeChartModal">
+    <div class="drawer-header" style="padding: 0 0 14px 0;">
+      <h3>📏 T-Shirt Size Chart</h3>
+      <button class="icon-btn" id="closeSizeChartBtn" type="button">✕</button>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+      Measurements in inches (approx. ±0.5" tolerance for cotton fabric).
+    </p>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Size</th>
+          <th>Chest (in)</th>
+          <th>Length (in)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>S</td><td>38"</td><td>27"</td></tr>
+        <tr><td>M</td><td>40"</td><td>28"</td></tr>
+        <tr><td>L</td><td>42"</td><td>29"</td></tr>
+        <tr><td>XL</td><td>44"</td><td>30"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <!-- Firebase Compat SDKs (Free Spark Plan) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Little Bloom By Oshi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-wrap { max-width: 1100px; margin: 36px auto; padding: 0 20px; }
+    .login-card {
+      max-width: 420px; margin: 70px auto; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: 22px; padding: 28px;
+      text-align: center; box-shadow: var(--shadow);
+    }
+    .admin-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .admin-panel-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; margin-bottom: 24px;
+    }
+    .admin-form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 14px;
+    }
+    .admin-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .admin-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 16px;
+    }
+    .admin-row-left { display: flex; align-items: center; gap: 12px; }
+    .admin-thumb {
+      width: 54px; height: 54px; border-radius: 10px; object-fit: cover;
+      background: var(--bg-dark); border: 1px solid var(--border);
+    }
+    .imgbb-row {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      grid-column: 1 / -1;
+    }
+    .imgbb-row .text-input { flex: 1; min-width: 220px; }
+    .setup-banner {
+      background: rgba(232, 192, 151, 0.12); border: 1px solid var(--gold);
+      color: var(--gold); padding: 14px 18px; border-radius: 14px;
+      margin-bottom: 20px; font-size: 0.9rem; display: none;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.jpg" alt="Logo" class="brand-logo" />
+        <div class="brand-text">
+          <strong>Little Bloom</strong>
+          <span>Admin Panel</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">← View Shop</a>
+        <button class="btn btn-primary hidden" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="setup-banner" id="setupBanner">
+      ⚠️ <strong>Firebase not connected yet!</strong> Open <code>firebase-config.js</code> and paste your free Firebase project keys (see <code>README.md</code> for the 5-minute setup guide).
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <section class="login-card" id="loginView">
+      <img src="assets/logo.jpg" alt="Logo" class="brand-logo" style="width:76px; height:76px; margin-bottom:12px;" />
+      <h2>Admin Login</h2>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin:6px 0 18px;">
+        Sign in to manage products, prices, and stickers.
+      </p>
+      <form id="loginForm" class="form-grid">
+        <input type="email" id="loginEmail" class="text-input" placeholder="Admin Email" required />
+        <input type="password" id="loginPassword" class="text-input" placeholder="Password" required />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login to Dashboard</button>
+      </form>
+      <p id="loginError" style="color:var(--danger); font-size:0.84rem; margin-top:10px;"></p>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="hidden">
+      <div class="admin-header">
+        <div>
+          <h2>🌸 Shop Admin Dashboard</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem;">Add products, change prices, or upload ImgBB stickers — updates live!</p>
+        </div>
+        <button class="btn btn-outline" id="seedDataBtn" type="button">✨ Load Sample Products</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="pill-tab active" data-tab="productsTab" type="button">🛍️ Products</button>
+        <button class="pill-tab" data-tab="stickersTab" type="button">🎨 Stickers</button>
+        <button class="pill-tab" data-tab="settingsTab" type="button">⚙️ Shop Settings</button>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div id="productsTab">
+        <div class="admin-panel-card">
+          <h3 id="productFormTitle">➕ Add New Product</h3>
+          <form id="productForm" class="admin-form-grid">
+            <input type="hidden" id="editProductId" />
+            <input type="text" id="prodName" class="text-input" placeholder="Product Name *" required />
+            <select id="prodCategory" class="text-input">
+              <option value="tote-bags">Tote Bags</option>
+              <option value="t-shirts">T-Shirts</option>
+              <option value="pouches">Pouches</option>
+              <option value="custom-printing">Custom Printing</option>
+            </select>
+            <input type="number" id="prodPrice" class="text-input" placeholder="Price (Rs.) *" required />
+            <input type="text" id="prodBadge" class="text-input" placeholder="Badge (e.g. Best Seller, New)" />
+            <select id="prodMockup" class="text-input">
+              <option value="tote">Customizer Type: Tote Bag</option>
+              <option value="tshirt">Customizer Type: T-Shirt</option>
+              <option value="pouch">Customizer Type: Pouch</option>
+            </select>
+            <input type="text" id="prodColors" class="text-input" placeholder="Colors (comma separated, e.g. Cream, Black)" value="Cream, Black, Dusty Rose" />
+            <input type="text" id="prodSizes" class="text-input" placeholder="Sizes (e.g. S, M, L, XL)" value="Standard" />
+
+            <div class="imgbb-row">
+              <input type="url" id="prodImageUrl" class="text-input" placeholder="ImgBB Image Link (https://i.ibb.co/...)" />
+              <label class="btn btn-outline" style="cursor:pointer; margin:0; padding:9px 14px; font-size:0.84rem;">
+                ⬆ Upload to ImgBB
+                <input type="file" id="prodImgUpload" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+
+            <textarea id="prodDesc" class="text-input" rows="2" placeholder="Short product description" style="grid-column: 1 / -1;"></textarea>
+
+            <div style="grid-column: 1 / -1; display:flex; gap:10px;">
+              <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+              <button type="button" class="btn btn-outline hidden" id="cancelEditBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel-card">
+          <h3>📦 Saved Products (<span id="prodCount">0</span>)</h3>
+          <div class="admin-list" id="adminProductsList"></div>
+        </div>
+      </div>
+
+      <!-- STICKERS TAB -->
+      <div id="stickersTab" class="hidden">
+        <div class="admin-panel-card">
+          <h3>🎨 Add New Sticker (ImgBB Link or Upload)</h3>
+          <form id="stickerForm" class="admin-form-grid">
+            <input type="text" id="stickerName" class="text-input" placeholder="Sticker Name (e.g. Cute Bear) *" required />
+            <input type="number" id="stickerPrice" class="text-input" placeholder="Extra Price (Rs., 0 for free)" value="0" />
+            <div class="imgbb-row">
+              <input type="url" id="stickerImageUrl" class="text-input" placeholder="ImgBB Sticker Link (PNG recommended) *" required />
+              <label class="btn btn-outline" style="cursor:pointer; margin:0; padding:9px 14px; font-size:0.84rem;">
+                ⬆ Upload to ImgBB
+                <input type="file" id="stickerImgUpload" accept="image/*" style="display:none;" />
+              </label>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Add Sticker</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel-card">
+          <h3>✨ Saved Custom Stickers (<span id="stickerCount">0</span>)</h3>
+          <div class="admin-list" id="adminStickersList"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="settingsTab" class="hidden">
+        <div class="admin-panel-card">
+          <h3>⚙️ Shop &amp; Delivery Settings</h3>
+          <form id="settingsForm" class="admin-form-grid">
+            <input type="text" id="setWhatsapp" class="text-input" placeholder="WhatsApp Number (94769626321)" />
+            <input type="number" id="setDeliveryFee" class="text-input" placeholder="Delivery Fee (Rs.)" />
+            <input type="number" id="setFreeOver" class="text-input" placeholder="Free Delivery Over (Rs.)" />
+            <input type="text" id="setBankName" class="text-input" placeholder="Bank Name" />
+            <input type="text" id="setAccName" class="text-input" placeholder="Account Name" />
+            <input type="text" id="setAccNumber" class="text-input" placeholder="Account Number" />
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <!-- Firebase Compat SDKs (Free Spark Plan) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

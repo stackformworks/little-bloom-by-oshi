@@ -17,50 +17,26 @@ const showToast = (msg) => {
   showToast._t = setTimeout(() => toast.classList.remove("show"), 2400);
 };
 
-// ---------- SVG PRODUCT MOCKUPS ----------
-function getProductMockupSVG(type, fillHex) {
-  const isDark = ["#1F1B1D", "#231F20", "#1E1B1D", "#5C3D38"].includes(fillHex.toUpperCase());
-  const stroke = isDark ? "#4A3C41" : "#B8A69E";
-  const seam = isDark ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.12)";
+// ---------- REALISTIC STUDIO MOCKUP IMAGES ----------
+const MOCKUP_IMAGES = {
+  tote: "assets/mockup-tote.jpg",
+  tshirt: "assets/mockup-tshirt.jpg",
+  pouch: "assets/mockup-pouch.jpg"
+};
 
-  if (type === "tote") {
-    return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400">
-        <!-- Handles -->
-        <path d="M122 125 C122 36, 238 36, 238 125" fill="none" stroke="${fillHex}" stroke-width="18" stroke-linecap="round"/>
-        <path d="M122 125 C122 36, 238 36, 238 125" fill="none" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
-        <!-- Bag Body -->
-        <path d="M68 120 L292 120 L280 365 Q278 380 262 380 L98 380 Q82 380 80 365 Z"
-              fill="${fillHex}" stroke="${stroke}" stroke-width="3"/>
-        <!-- Top Hem Stitch -->
-        <line x1="72" y1="142" x2="288" y2="142" stroke="${seam}" stroke-width="2" stroke-dasharray="6 5"/>
-      </svg>`;
-  }
+const FABRIC_FILTERS = {
+  Cream: "none",
+  White: "brightness(1.09) saturate(0.25) contrast(1.03)",
+  Black: "brightness(0.32) contrast(1.22) saturate(0.15)",
+  "Dusty Rose": "sepia(0.35) hue-rotate(308deg) saturate(1.25) brightness(0.92)",
+  Cocoa: "sepia(0.55) hue-rotate(335deg) saturate(0.95) brightness(0.58)",
+  Sage: "sepia(0.28) hue-rotate(78deg) saturate(0.85) brightness(0.92)"
+};
 
-  if (type === "tshirt") {
-    return `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 400">
-        <path d="M128 52 Q190 88 252 52 L310 74 L356 154 L302 184 L276 140 L276 364 Q276 376 264 376 L116 376 Q104 376 104 364 L104 140 L78 184 L24 154 L70 74 Z"
-              fill="${fillHex}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Collar Ribbing -->
-        <path d="M128 52 Q190 98 252 52" fill="none" stroke="${seam}" stroke-width="4"/>
-        <!-- Bottom Hem -->
-        <line x1="108" y1="358" x2="272" y2="358" stroke="${seam}" stroke-width="2" stroke-dasharray="5 5"/>
-      </svg>`;
-  }
-
-  // Pouch
-  return `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300">
-      <!-- Zipper pull -->
-      <rect x="310" y="72" width="24" height="10" rx="4" fill="#D9A86C" stroke="#7A5A32" stroke-width="2"/>
-      <!-- Pouch Body -->
-      <path d="M52 80 L316 80 L330 232 Q332 252 310 252 L58 252 Q36 252 38 232 Z"
-            fill="${fillHex}" stroke="${stroke}" stroke-width="3"/>
-      <!-- Zipper line -->
-      <line x1="54" y1="90" x2="314" y2="90" stroke="#D9A86C" stroke-width="5" stroke-dasharray="4 3"/>
-      <line x1="50" y1="104" x2="318" y2="104" stroke="${seam}" stroke-width="2" stroke-dasharray="5 5"/>
-    </svg>`;
+function getProductMockupHTML(type, colorName = "Cream") {
+  const src = MOCKUP_IMAGES[type] || MOCKUP_IMAGES.tote;
+  const filter = FABRIC_FILTERS[colorName] || "none";
+  return `<img src="${src}" alt="${type} mockup" class="realistic-mockup-img" style="filter:${filter};" />`;
 }
 
 // ---------- APP STATE ----------
@@ -92,7 +68,7 @@ const studioPriceDisplay = document.getElementById("studioPriceDisplay");
 // ---------- RENDER CUSTOMIZER ----------
 function renderCustomizer() {
   const baseInfo = CUSTOMIZER_BASES[state.baseType];
-  mockupContainer.innerHTML = getProductMockupSVG(state.baseType, state.color.hex);
+  mockupContainer.innerHTML = getProductMockupHTML(state.baseType, state.color.name);
   stageProductTitle.textContent = `${baseInfo.label} — ${state.color.name}`;
   selectedColorLabel.textContent = state.color.name;
 
@@ -100,14 +76,22 @@ function renderCustomizer() {
     ? state.customUploadDataUrl
     : state.sticker.src || svgToDataUrl(state.sticker.svg);
 
+  const isDarkFabric = ["Black", "Cocoa"].includes(state.color.name);
   activeStickerImg.src = stickerSrc;
   activeStickerImg.style.width = `${state.stickerSize}px`;
+  // Realistic ink-on-fabric blending
+  if (!state.customUploadDataUrl && isDarkFabric) {
+    activeStickerImg.style.filter = "invert(1) brightness(1.15)";
+    activeStickerImg.style.mixBlendMode = "screen";
+  } else {
+    activeStickerImg.style.filter = "none";
+    activeStickerImg.style.mixBlendMode = isDarkFabric ? "normal" : "multiply";
+  }
+
   stickerLayer.style.left = `${state.stickerX}%`;
   stickerLayer.style.top = `${state.stickerY}%`;
   stickerLayer.style.transform = `translate(-50%, -50%) rotate(${state.stickerRotate}deg)`;
 
-  // Custom text color adapts to dark/light fabric
-  const isDarkFabric = ["#1F1B1D", "#5C3D38"].includes(state.color.hex.toUpperCase());
   customTextOverlay.textContent = state.customText;
   customTextOverlay.style.color = isDarkFabric ? "#FDF2F4" : "#2A171C";
   customTextOverlay.style.textShadow = isDarkFabric
@@ -226,14 +210,16 @@ function downloadPreviewImage() {
   mockupImg.crossOrigin = "anonymous";
   stickerImg.crossOrigin = "anonymous";
 
-  const mockupSvg = getProductMockupSVG(state.baseType, state.color.hex);
+  const mockupSrc = MOCKUP_IMAGES[state.baseType] || MOCKUP_IMAGES.tote;
   const stickerSrc = state.customUploadDataUrl
     ? state.customUploadDataUrl
     : state.sticker.src || svgToDataUrl(state.sticker.svg);
 
   mockupImg.onload = () => {
-    // Draw mockup centered
-    ctx.drawImage(mockupImg, 60, 60, 680, 680);
+    ctx.save();
+    ctx.filter = FABRIC_FILTERS[state.color.name] || "none";
+    ctx.drawImage(mockupImg, 0, 0, 800, 800);
+    ctx.restore();
 
     stickerImg.onload = () => {
       const cx = (state.stickerX / 100) * 800;
@@ -245,18 +231,20 @@ function downloadPreviewImage() {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate((state.stickerRotate * Math.PI) / 180);
+      if (!state.customUploadDataUrl && ["Black", "Cocoa"].includes(state.color.name)) {
+        ctx.filter = "invert(1) brightness(1.15)";
+      }
       ctx.drawImage(stickerImg, -drawW / 2, -drawH / 2, drawW, drawH);
       ctx.restore();
 
       if (state.customText.trim()) {
-        const isDarkFabric = ["#1F1B1D", "#5C3D38"].includes(state.color.hex.toUpperCase());
+        const isDarkFabric = ["Black", "Cocoa"].includes(state.color.name);
         ctx.font = "bold 34px Georgia, serif";
         ctx.textAlign = "center";
         ctx.fillStyle = isDarkFabric ? "#FDF2F4" : "#2A171C";
         ctx.fillText(state.customText.trim(), 400, 620);
       }
 
-      // Watermark
       ctx.font = "600 20px sans-serif";
       ctx.fillStyle = "#E8C097";
       ctx.textAlign = "center";
@@ -270,7 +258,7 @@ function downloadPreviewImage() {
     };
     stickerImg.src = stickerSrc;
   };
-  mockupImg.src = svgToDataUrl(mockupSvg);
+  mockupImg.src = mockupSrc;
 }
 
 // ---------- PRODUCT CATALOG ----------
@@ -289,8 +277,8 @@ function renderProducts() {
           <span class="product-badge">${p.badge || "New"}</span>
           ${
             p.imageUrl
-              ? `<img src="${p.imageUrl}" alt="${p.name}" style="width:100%; height:100%; object-fit:cover; border-radius:10px;" />`
-              : getProductMockupSVG(p.mockupType || "tote", p.defaultColorHex || "#F3E8DC")
+              ? `<img src="${p.imageUrl}" alt="${p.name}" class="realistic-mockup-img" />`
+              : getProductMockupHTML(p.mockupType || "tote", (p.colors && p.colors[0]) || "Cream")
           }
         </div>
         <div class="product-body">

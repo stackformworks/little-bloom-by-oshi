@@ -145,103 +145,105 @@ const FABRIC_COLORS = [
  */
 const STICKERS = [
   {
-    id: "daisy-bloom",
-    name: "Cream Daisy",
+    id: "fine-line-rose",
+    name: "Botanical Rose",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <g transform="translate(60,60)">
-        <ellipse cx="0" cy="-30" rx="14" ry="24" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="0" cy="30" rx="14" ry="24" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="-30" cy="0" rx="24" ry="14" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="30" cy="0" rx="24" ry="14" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="-21" cy="-21" rx="14" ry="22" transform="rotate(-45 -21 -21)" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="21" cy="-21" rx="14" ry="22" transform="rotate(45 21 -21)" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="-21" cy="21" rx="14" ry="22" transform="rotate(45 -21 21)" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <ellipse cx="21" cy="21" rx="14" ry="22" transform="rotate(-45 21 21)" fill="#FFF7D6" stroke="#D9B98B" stroke-width="2"/>
-        <circle cx="0" cy="0" r="16" fill="#F6C86E" stroke="#D99B38" stroke-width="2"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+      <g fill="none" stroke="#241519" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 128 C60 95, 62 72, 60 52"/>
+        <path d="M60 98 C44 92, 34 80, 38 72 C48 74, 56 84, 60 94"/>
+        <path d="M61 86 C77 80, 86 68, 82 60 C72 62, 65 72, 61 82"/>
+        <path d="M60 52 C42 50, 36 30, 48 20 C56 14, 68 16, 74 24 C84 36, 74 52, 60 52 Z"/>
+        <path d="M52 28 C58 22, 68 26, 66 35 C64 42, 53 42, 51 34 C50 29, 56 26, 60 30"/>
       </g>
     </svg>`
   },
   {
-    id: "coquette-bow",
-    name: "Coquette Bow",
+    id: "editorial-bloom",
+    name: "Bloom Editorial",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <path d="M60 56 C35 28, 12 36, 18 58 C23 76, 46 68, 60 60 Z" fill="#F29EB0" stroke="#7A3245" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M60 56 C85 28, 108 36, 102 58 C97 76, 74 68, 60 60 Z" fill="#F29EB0" stroke="#7A3245" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M55 62 C44 82, 34 95, 28 104 L42 100 L58 66 Z" fill="#E68398" stroke="#7A3245" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M65 62 C76 82, 86 95, 92 104 L78 100 L62 66 Z" fill="#E68398" stroke="#7A3245" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="60" cy="58" r="9" fill="#FAD2DC" stroke="#7A3245" stroke-width="3"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110">
+      <rect x="6" y="6" width="168" height="98" rx="4" fill="none" stroke="#241519" stroke-width="1.6"/>
+      <text x="90" y="34" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="4" fill="#6E3240">EST. 2026</text>
+      <text x="90" y="66" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#241519">Little Bloom</text>
+      <line x1="46" y1="78" x2="134" y2="78" stroke="#9E475C" stroke-width="1"/>
+      <text x="90" y="92" text-anchor="middle" font-family="sans-serif" font-size="8.5" letter-spacing="3.5" fill="#241519">SLOW LIVING STUDIO</text>
     </svg>`
   },
   {
-    id: "butterfly-dream",
-    name: "Rose Butterfly",
+    id: "minimal-bow",
+    name: "Fine-Line Bow",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <path d="M60 55 C45 20, 10 22, 16 52 C20 70, 44 68, 58 62 Z" fill="#E895A8" stroke="#5E2334" stroke-width="2.5"/>
-      <path d="M60 55 C75 20, 110 22, 104 52 C100 70, 76 68, 62 62 Z" fill="#E895A8" stroke="#5E2334" stroke-width="2.5"/>
-      <path d="M58 64 C38 66, 22 84, 34 96 C46 106, 56 88, 59 74 Z" fill="#F7C2CE" stroke="#5E2334" stroke-width="2.5"/>
-      <path d="M62 64 C82 66, 98 84, 86 96 C74 106, 64 88, 61 74 Z" fill="#F7C2CE" stroke="#5E2334" stroke-width="2.5"/>
-      <ellipse cx="60" cy="64" rx="4.5" ry="18" fill="#4A242D"/>
-      <path d="M58 46 Q50 32 44 34" fill="none" stroke="#4A242D" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M62 46 Q70 32 76 34" fill="none" stroke="#4A242D" stroke-width="2.5" stroke-linecap="round"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120">
+      <g fill="none" stroke="#241519" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70 50 C42 22, 16 32, 24 54 C30 70, 54 62, 70 54"/>
+        <path d="M70 50 C98 22, 124 32, 116 54 C110 70, 86 62, 70 54"/>
+        <path d="M66 56 C58 76, 48 92, 42 106"/>
+        <path d="M74 56 C82 76, 92 92, 98 106"/>
+        <circle cx="70" cy="52" r="5" fill="#9E475C" stroke="#241519" stroke-width="2"/>
+      </g>
     </svg>`
   },
   {
-    id: "sweet-cherries",
-    name: "Sweet Cherries",
+    id: "coffee-club",
+    name: "Coffee Club",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <path d="M40 72 Q56 32 70 22 Q72 48 82 74" fill="none" stroke="#4E7A51" stroke-width="4" stroke-linecap="round"/>
-      <path d="M70 22 Q92 18 96 34 Q78 38 70 22 Z" fill="#74A876" stroke="#3F6642" stroke-width="2"/>
-      <circle cx="38" cy="82" r="20" fill="#C93B52" stroke="#6E1827" stroke-width="3"/>
-      <circle cx="82" cy="84" r="20" fill="#D94860" stroke="#6E1827" stroke-width="3"/>
-      <ellipse cx="31" cy="75" rx="5" ry="3" transform="rotate(-30 31 75)" fill="#FFD5DC" opacity="0.8"/>
-      <ellipse cx="75" cy="77" rx="5" ry="3" transform="rotate(-30 75 77)" fill="#FFD5DC" opacity="0.8"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150">
+      <circle cx="75" cy="75" r="64" fill="none" stroke="#241519" stroke-width="2"/>
+      <circle cx="75" cy="75" r="56" fill="none" stroke="#9E475C" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="75" y="54" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="3" fill="#6E3240">MORNING RITUAL</text>
+      <text x="75" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#241519">ICED</text>
+      <text x="75" y="106" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-style="italic" fill="#9E475C">coffee club</text>
     </svg>`
   },
   {
-    id: "sparkle-heart",
-    name: "Bloom Heart",
+    id: "celestial-line",
+    name: "Celestial Moon",
     price: 0,
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <path d="M60 100 C22 76, 14 48, 28 32 C40 18, 56 26, 60 38 C64 26, 80 18, 92 32 C106 48, 98 76, 60 100 Z" fill="#E38B9E" stroke="#6E283A" stroke-width="3"/>
-      <path d="M96 16 L99 24 L107 27 L99 30 L96 38 L93 30 L85 27 L93 24 Z" fill="#FFE08A"/>
-      <path d="M20 74 L22 80 L28 82 L22 84 L20 90 L18 84 L12 82 L18 80 Z" fill="#FFE08A"/>
+      <g fill="none" stroke="#241519" stroke-width="2.2" stroke-linecap="round">
+        <path d="M72 22 A36 36 0 1 0 96 82 A28 28 0 1 1 72 22 Z"/>
+        <path d="M84 34 L86 42 L94 44 L86 46 L84 54 L82 46 L74 44 L82 42 Z" fill="#9E475C" stroke="none"/>
+        <circle cx="96" cy="64" r="2.5" fill="#241519" stroke="none"/>
+      </g>
     </svg>`
   },
   {
-    id: "iced-coffee",
-    name: "Iced Coffee",
+    id: "wildflower-stem",
+    name: "Wildflower Trio",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <line x1="66" y1="12" x2="58" y2="42" stroke="#E5A998" stroke-width="5" stroke-linecap="round"/>
-      <path d="M34 42 L86 42 L78 104 L42 104 Z" fill="#D9B391" stroke="#4D2F27" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M37 64 L83 64 L78 104 L42 104 Z" fill="#8C5A44"/>
-      <rect x="30" y="36" width="60" height="9" rx="4" fill="#FFF7F2" stroke="#4D2F27" stroke-width="3"/>
-      <rect x="44" y="49" width="12" height="12" rx="2" fill="#FFF7F2" opacity="0.7"/>
-      <rect x="62" y="52" width="11" height="11" rx="2" fill="#FFF7F2" opacity="0.7"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
+      <g fill="none" stroke="#241519" stroke-width="2" stroke-linecap="round">
+        <path d="M60 128 Q58 84 60 36"/>
+        <path d="M60 128 Q44 96 34 62"/>
+        <path d="M60 128 Q76 96 86 64"/>
+        <circle cx="60" cy="30" r="8" fill="#D98296" stroke="#241519"/>
+        <circle cx="32" cy="56" r="6.5" fill="#E8C097" stroke="#241519"/>
+        <circle cx="88" cy="58" r="6.5" fill="#E8C097" stroke="#241519"/>
+      </g>
     </svg>`
   },
   {
-    id: "bloom-quote",
-    name: "Bloom Quote",
+    id: "minimal-butterfly",
+    name: "Line Butterfly",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
-      <rect x="6" y="6" width="148" height="78" rx="18" fill="#2A171C" stroke="#E8A6B4" stroke-width="3"/>
-      <text x="80" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#FCE4E8">stay soft</text>
-      <text x="80" y="66" text-anchor="middle" font-family="sans-serif" font-size="11" letter-spacing="3" fill="#F2C2A8">&amp; BLOOM</text>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 110">
+      <g fill="none" stroke="#241519" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M65 52 C48 18, 14 20, 20 50 C24 68, 48 64, 65 58"/>
+        <path d="M65 52 C82 18, 116 20, 110 50 C106 68, 82 64, 65 58"/>
+        <path d="M65 58 C46 64, 34 82, 46 92 C56 100, 63 82, 65 68"/>
+        <path d="M65 58 C84 64, 96 82, 84 92 C74 100, 67 82, 65 68"/>
+        <line x1="65" y1="40" x2="65" y2="78"/>
+      </g>
     </svg>`
   },
   {
-    id: "moon-stars",
-    name: "Crescent Moon",
+    id: "bonjour-script",
+    name: "Minimal Script",
     price: 0,
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-      <path d="M72 22 A38 38 0 1 0 98 84 A28 28 0 1 1 72 22 Z" fill="#F7D98C" stroke="#8A6427" stroke-width="2.5"/>
-      <path d="M84 30 L87 38 L95 41 L87 44 L84 52 L81 44 L73 41 L81 38 Z" fill="#F7D98C"/>
-      <circle cx="96" cy="60" r="3.5" fill="#F7C2CE"/>
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80">
+      <text x="90" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-style="italic" fill="#241519">stay golden</text>
+      <text x="90" y="66" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="4" fill="#9E475C">BY OSHI</text>
     </svg>`
   }
 ];

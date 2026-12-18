@@ -349,7 +349,8 @@ function addToCart(item) {
     state.cart.push(item);
   }
   saveCart();
-  showToast(`Added "${item.name}" to cart!`);
+  openCart();
+  showToast(`Added "${item.name}" to bag`);
 }
 
 function renderCart() {
@@ -480,6 +481,14 @@ function handleCheckoutSubmit(e) {
 
   const waUrl = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   window.open(waUrl, "_blank");
+
+  // Clear cart, reset form, close modal & refresh cleanly
+  state.cart = [];
+  saveCart();
+  document.getElementById("checkoutForm").reset();
+  document.getElementById("bankDetailsBox").classList.remove("show");
+  closeAllOverlays();
+  showToast("Order sent to WhatsApp! Your bag has been cleared.");
 }
 
 // ---------- INIT EVENT LISTENERS ----------

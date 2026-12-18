@@ -17,11 +17,17 @@ const showToast = (msg) => {
   showToast._t = setTimeout(() => toast.classList.remove("show"), 2400);
 };
 
-// ---------- REALISTIC STUDIO MOCKUP IMAGES ----------
+// ---------- REALISTIC STUDIO & MODEL IMAGES ----------
 const MOCKUP_IMAGES = {
   tote: "assets/mockup-tote.jpg",
   tshirt: "assets/mockup-tshirt.jpg",
   pouch: "assets/mockup-pouch.jpg"
+};
+
+const MODEL_IMAGES = {
+  tote: "assets/model-tote.jpg",
+  tshirt: "assets/model-tshirt.jpg",
+  pouch: "assets/model-pouch.jpg"
 };
 
 const FABRIC_FILTERS = {
@@ -294,7 +300,7 @@ function renderProducts() {
           ${
             p.imageUrl
               ? `<img src="${p.imageUrl}" alt="${p.name}" class="realistic-mockup-img" />`
-              : getProductMockupHTML(p.mockupType || "tote", (p.colors && p.colors[0]) || "Cream")
+              : `<img src="${MODEL_IMAGES[p.mockupType || "tote"] || MODEL_IMAGES.tote}" alt="${p.name}" class="realistic-mockup-img" style="object-position: center 20%;" />`
           }
         </div>
         <div class="product-body">

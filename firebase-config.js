@@ -23,10 +23,5 @@ const FIREBASE_CONFIG = {
 const IMGBB_API_KEY = "7c7978af15ee51e252325c2699d02f6c";
 
 function isFirebaseConfigured() {
-  return (
-    FIREBASE_CONFIG.apiKey &&
-    !FIREBASE_CONFIG.apiKey.includes("AIzaSyCn_Hh08cKMfDjfiyqka_-4cCiNxJ7yHIA") &&
-    FIREBASE_CONFIG.projectId &&
-    !FIREBASE_CONFIG.projectId.includes("little-bloom-by-oshi")
-  );
+  return Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
 }

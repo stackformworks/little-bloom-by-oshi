@@ -54,6 +54,7 @@ const state = {
   customText: "",
   activeCategory: "all",
   searchQuery: "",
+  sortBy: "featured",
   cart: JSON.parse(localStorage.getItem("lb_oshi_cart") || "[]")
 };
 
@@ -276,6 +277,9 @@ function renderProducts() {
     return matchCat && matchSearch;
   });
 
+  if (state.sortBy === "price-asc") list.sort((a, b) => a.price - b.price);
+  if (state.sortBy === "price-desc") list.sort((a, b) => b.price - a.price);
+
   if (list.length === 0) {
     grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-dim); padding:24px 0;">No products found matching your search.</p>`;
     return;
@@ -292,14 +296,16 @@ function renderProducts() {
               ? `<img src="${p.imageUrl}" alt="${p.name}" class="realistic-mockup-img" />`
               : getProductMockupHTML(p.mockupType || "tote", (p.colors && p.colors[0]) || "Cream")
           }
-          <div class="product-hover-bar">
-            <button class="customize-product-btn" data-type="${p.mockupType || "tote"}" type="button">Customize</button>
-            <button class="quick-add-btn" data-id="${p.id}" type="button">+ Quick Add</button>
+        </div>
+        <div class="product-body">
+          <span class="product-info-cat">${(p.category || "").replace("-", " ")}</span>
+          <h3 class="product-info-title">${p.name}</h3>
+          <div class="product-info-price">${formatPrice(p.price)}</div>
+          <div class="product-card-actions">
+            <button class="btn btn-outline customize-product-btn" data-type="${p.mockupType || "tote"}" type="button">Customize</button>
+            <button class="btn btn-primary quick-add-btn" data-id="${p.id}" type="button">+ Add Bag</button>
           </div>
         </div>
-        <span class="product-info-cat">${(p.category || "").replace("-", " ")}</span>
-        <h3 class="product-info-title">${p.name}</h3>
-        <div class="product-info-price">${formatPrice(p.price)}</div>
       </article>
     `
     )
@@ -573,6 +579,43 @@ function init() {
       price,
       qty: 1
     });
+  });
+
+  // Hero Slider
+  const slides = document.querySelectorAll(".hero-slide");
+  const dots = document.querySelectorAll(".slider-dot");
+  let currentSlide = 0;
+  const goToSlide = (idx) => {
+    if (!slides.length) return;
+    currentSlide = (idx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === currentSlide));
+    dots.forEach((d, i) => d.classList.toggle("active", i === currentSlide));
+  };
+  document.getElementById("prevSlideBtn")?.addEventListener("click", () => goToSlide(currentSlide - 1));
+  document.getElementById("nextSlideBtn")?.addEventListener("click", () => goToSlide(currentSlide + 1));
+  dots.forEach((d) => d.addEventListener("click", () => goToSlide(Number(d.dataset.slide))));
+  if (slides.length) setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+  // Sort dropdown
+  document.getElementById("sortSelect")?.addEventListener("change", (e) => {
+    state.sortBy = e.target.value;
+    renderProducts();
+  });
+
+  // Top nav category links
+  document.querySelectorAll("[data-nav-cat]").forEach((link) => {
+    link.addEventListener("click", () => {
+      state.activeCategory = link.dataset.navCat;
+      document.querySelectorAll("#categoryFilterBar .pill-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cat === state.activeCategory);
+      });
+      renderProducts();
+    });
+  });
+
+  // Search button scroll
+  document.getElementById("searchBtn")?.addEventListener("click", () => {
+    document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
   });
 
   // Search bar
